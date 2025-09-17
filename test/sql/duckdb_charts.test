@@ -1,0 +1,23 @@
+# name: test/sql/duckdb_charts.test
+# description: test duckdb_charts extension
+# group: [sql]
+
+# Before we load the extension, this will fail
+statement error
+SELECT duckdb_charts('Sam');
+----
+Catalog Error: Scalar Function with name duckdb_charts does not exist!
+
+# Require statement will ensure this test is run with this extension loaded
+require duckdb_charts
+
+# Confirm the extension works
+query I
+SELECT duckdb_charts('Sam');
+----
+DuckdbCharts Sam 🐥
+
+query I
+SELECT duckdb_charts_openssl_version('Michael') ILIKE 'DuckdbCharts Michael, my linked OpenSSL version is OpenSSL%';
+----
+true
